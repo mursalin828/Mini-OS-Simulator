@@ -1,6 +1,5 @@
 
 import tkinter as tk
-from tkinter import ttk
 
 
 class Dashboard:
@@ -14,15 +13,21 @@ class Dashboard:
 
         # Application colors
         self.bg_color = "#F4F7FB"
-        self.sidebar_color = "#676721"
-        self.primary_color = "#B8E054"
-        self.text_color = "#D3C956"
+        self.sidebar_color = "#172B4D"
+        self.primary_color = "#2563EB"
+        self.text_color = "#1E293B"
 
         self.root.configure(bg=self.bg_color)
 
-        # Create main layout
+        # Store navigation buttons
+        self.nav_buttons = {}
+
+        # Create layout
         self.create_sidebar()
         self.create_main_content()
+
+        # Open dashboard by default
+        self.show_dashboard()
 
     def create_sidebar(self):
 
@@ -54,7 +59,7 @@ class Dashboard:
         )
         subtitle.pack(pady=(0, 35))
 
-        # Navigation buttons
+        # Navigation menu
         menu_items = [
             "Dashboard",
             "CPU Scheduling",
@@ -76,10 +81,13 @@ class Dashboard:
                 anchor="w",
                 padx=15,
                 pady=14,
-                cursor="hand2"
+                cursor="hand2",
+                command=lambda name=item: self.navigate(name)
             )
 
             button.pack(fill="x", padx=12, pady=3)
+
+            self.nav_buttons[item] = button
 
     def create_main_content(self):
 
@@ -96,7 +104,34 @@ class Dashboard:
             pady=25
         )
 
-        # Header
+    def navigate(self, page):
+
+        # Reset all navigation buttons
+        for name, button in self.nav_buttons.items():
+
+            button.configure(bg=self.sidebar_color)
+
+        # Highlight selected button
+        self.nav_buttons[page].configure(
+            bg=self.primary_color
+        )
+
+        # Show selected page
+        if page == "Dashboard":
+            self.show_dashboard()
+
+        else:
+            self.show_module_page(page)
+
+    def clear_main_frame(self):
+
+        for widget in self.main_frame.winfo_children():
+            widget.destroy()
+
+    def show_dashboard(self):
+
+        self.clear_main_frame()
+
         header = tk.Label(
             self.main_frame,
             text="Dashboard Overview",
@@ -104,7 +139,6 @@ class Dashboard:
             fg=self.text_color,
             bg=self.bg_color
         )
-
         header.pack(anchor="w")
 
         description = tk.Label(
@@ -114,10 +148,8 @@ class Dashboard:
             fg="#64748B",
             bg=self.bg_color
         )
-
         description.pack(anchor="w", pady=(5, 30))
 
-        # Module cards
         self.create_module_card(
             "CPU Scheduling",
             "FCFS and SJF Algorithms",
@@ -156,7 +188,6 @@ class Dashboard:
             fg=self.primary_color,
             bg="white"
         )
-
         number_label.pack(side="left", padx=(0, 25))
 
         text_frame = tk.Frame(card, bg="white")
@@ -169,7 +200,6 @@ class Dashboard:
             fg=self.text_color,
             bg="white"
         )
-
         title_label.pack(anchor="w")
 
         description_label = tk.Label(
@@ -179,5 +209,35 @@ class Dashboard:
             fg="#64748B",
             bg="white"
         )
-
         description_label.pack(anchor="w", pady=(5, 0))
+
+    def show_module_page(self, page):
+
+        self.clear_main_frame()
+
+        header = tk.Label(
+            self.main_frame,
+            text=page,
+            font=("Arial", 24, "bold"),
+            fg=self.text_color,
+            bg=self.bg_color
+        )
+        header.pack(anchor="w")
+
+        description = tk.Label(
+            self.main_frame,
+            text="This module is currently under development.",
+            font=("Arial", 12),
+            fg="#64748B",
+            bg=self.bg_color
+        )
+        description.pack(anchor="w", pady=15)
+
+        info = tk.Label(
+            self.main_frame,
+            text="We will implement this module step by step.",
+            font=("Arial", 11),
+            fg=self.primary_color,
+            bg=self.bg_color
+        )
+        info.pack(anchor="w", pady=5)
