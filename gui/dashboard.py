@@ -1,5 +1,6 @@
 
 import tkinter as tk
+from gui.cpu_scheduling_page import CPUSchedulingPage
 
 
 class Dashboard:
@@ -215,6 +216,10 @@ class Dashboard:
 
         self.clear_main_frame()
 
+        if page == "CPU Scheduling":
+
+            CPUSchedulingPage(self.main_frame)
+            return
         header = tk.Label(
             self.main_frame,
             text=page,
@@ -222,6 +227,7 @@ class Dashboard:
             fg=self.text_color,
             bg=self.bg_color
         )
+
         header.pack(anchor="w")
 
         description = tk.Label(
@@ -230,7 +236,8 @@ class Dashboard:
             font=("Arial", 12),
             fg="#64748B",
             bg=self.bg_color
-        )
+         )
+        
         description.pack(anchor="w", pady=15)
 
         info = tk.Label(
