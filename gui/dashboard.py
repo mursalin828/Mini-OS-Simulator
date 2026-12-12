@@ -212,39 +212,71 @@ class Dashboard:
         )
         description_label.pack(anchor="w", pady=(5, 0))
 
+    
     def show_module_page(self, page):
 
         self.clear_main_frame()
 
-        if page == "CPU Scheduling":
+        if page == "Memory Management":
 
-            CPUSchedulingPage(self.main_frame)
-            return
-        header = tk.Label(
-            self.main_frame,
-            text=page,
-            font=("Arial", 24, "bold"),
-            fg=self.text_color,
-            bg=self.bg_color
-        )
+            from gui.memory_management_page import MemoryManagementPage
 
-        header.pack(anchor="w")
+            memory_page = MemoryManagementPage(
+                self.main_frame
+            )
 
-        description = tk.Label(
-            self.main_frame,
-            text="This module is currently under development.",
-            font=("Arial", 12),
-            fg="#64748B",
-            bg=self.bg_color
-         )
-        
-        description.pack(anchor="w", pady=15)
+            memory_page.pack(
+                fill="both",
+                expand=True
+            )
 
-        info = tk.Label(
-            self.main_frame,
-            text="We will implement this module step by step.",
-            font=("Arial", 11),
-            fg=self.primary_color,
-            bg=self.bg_color
-        )
-        info.pack(anchor="w", pady=5)
+        elif page == "CPU Scheduling":
+
+            from gui.cpu_scheduling_page import CPUSchedulingPage
+
+            cpu_page = CPUSchedulingPage(
+                self.main_frame
+            )
+
+            cpu_page.pack(
+                fill="both",
+                expand=True
+            )
+
+
+        elif page == "Page Replacement":
+
+            from gui.page_replacement_page import PageReplacementPage
+
+            page_replacement = PageReplacementPage(
+                self.main_frame
+            )
+
+            page_replacement.pack(
+                fill="both",
+                expand=True
+            )
+
+
+        else:
+
+            header = tk.Label(
+                self.main_frame,
+                text=page,
+                font=("Arial", 24, "bold"),
+                fg=self.text_color,
+                bg=self.bg_color
+            )
+
+            header.pack(anchor="w")
+
+            description = tk.Label(
+                self.main_frame,
+                text="This module is currently under development.",
+                font=("Arial", 12),
+                fg="#64748B",
+                bg=self.bg_color
+            )
+
+            description.pack(anchor="w", pady=15)
+
